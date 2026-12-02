@@ -9,7 +9,7 @@ images: ["/images/2026/sourced-sidereal-nov-2026/dashboard-topology.png"]
 featuredImage: "/images/2026/sourced-sidereal-nov-2026/dashboard-topology.png"
 ---
 
-A lot happened in November in [Sourced](https://ismasan.github.io/sourced/) and [Sidereal](https://ismasan.github.io/sidereal/), my two libraries to build event-sourced, reactive apps in Ruby. There's still more to come but here's a summary.
+A lot happened in November in [Sourced](https://ismasan.github.io/sourced/) and [Sidereal](https://ismasan.github.io/sidereal/), my two libraries to build [event-sourced, reactive apps in Ruby](/posts/2026-05-wip/). There's still more to come but here's a summary.
 
 <!--more-->
 
