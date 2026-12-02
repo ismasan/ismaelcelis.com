@@ -41,11 +41,11 @@ selector = Selector[CourseCreated].by(:course_id)
 result = store.read(selector.bind(course_id: 'c1', user_id: 'u1'))
 ```
 
-Selectors provide an _append guard_ that ensures that no new messages in the same selector have been appended by other writers.
+Results provide an _append guard_ that ensures that no new messages in the same selector have been appended by other writers.
 
 ```ruby
 # raises Sourced::ConcurrentAppendError if conflicting messages
-store.append(new_events, guard: selector.guard)
+store.append(new_events, guard: result.guard)
 ```
 
 This is Sourced's take on [Dynamic Consistency Boundaries](https://dcb.events).
