@@ -254,3 +254,11 @@ body .post-entry a.post-entry--tag {
   font-size: 1.7rem;
   color: var(--air);
 }
+
+/* Stop iOS Safari from auto-inflating font sizes per line
+ * in horizontally-scrolling code blocks
+ * ----------------------------------*/
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
