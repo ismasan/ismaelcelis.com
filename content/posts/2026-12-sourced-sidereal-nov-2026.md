@@ -165,7 +165,7 @@ Because it's an event-sourced reactor, it's fully durable and will just pick up 
 
 #### Dependency management
 
-Both Sidereal and Sourced now use a new dependency-components system (still WIP), which I'm creatively calling [sourced-component](https://github.com/ismasan/sourced-component). It's heavily inspired by the amazing [Dry-System](https://hanakai.org/learn/dry/dry-system/v1.2) on which Hanami is built, but it relies on declarative dependency declarations.
+Both Sidereal and Sourced now use a new dependency-components system (still WIP), which I'm creatively calling [sourced-component](https://github.com/ismasan/sourced-component). It's heavily inspired by the amazing [Dry-System](https://hanakai.org/learn/dry/dry-system/v1.2) on which Hanami is built, but it relies on declarative dependencies.
 
 ```ruby
 App = Sourced::Component.new
