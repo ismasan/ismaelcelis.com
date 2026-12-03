@@ -203,7 +203,7 @@ end
 
 #### CLI and app generator
 
-Sidereal now has an official [CLI](https://ismasan.github.io/sidereal/#the-apps-command-line-binsid), including `sid new ./my_app` to [generate](https://ismasan.github.io/sidereal/#whats-in-a-new-app) a new reactive Ruby app. You have many options such as `--db` to include Sqlite/Sequel integration, and `--sourced` to setup the app with Sourced for event-sourced apps.
+Sidereal now has an official [CLI](https://ismasan.github.io/sidereal/#the-apps-command-line-binsid), including `sid new ./my_app` to [generate](https://ismasan.github.io/sidereal/#whats-in-a-new-app) a new reactive Ruby app. You have many options such as `--db` to include Sqlite/Sequel integration, and `--sourced` to bootstrap the app with Sourced for event-sourced apps.
 
 The CLI comes with loads of goodies! It leverages the declarative dependency system above to tell you as much as possible about your system. This is the output of running `bin/sid system tree` on a Sidereal app.
 
