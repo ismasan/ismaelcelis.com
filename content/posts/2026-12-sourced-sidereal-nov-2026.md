@@ -69,7 +69,7 @@ class ShoppingCart < Sourced::Decider
   end
 
   # command blocks build a separate selector
-  command StartCart => CartStarted do |cart, cmd|
+  command StartCart => CartStarted | nil do |cart, cmd|
     event(CartStarted) unless cart.started? || cart.placed?
   end
 end
@@ -87,7 +87,7 @@ class ShoppingCart < Sourced::Decider
   evolve Selector[CartStarted, CartPlaced]
 
   # The command handlers just get the selected history
-  command StartCart => CartStarted do |history, cmd|
+  command StartCart => CartStarted | nil do |history, cmd|
     return if history.any?(CartStarted) || history.any?(CartPlaced)
     event CartStarted
   end
