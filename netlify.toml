@@ -1,2 +1,32 @@
 [context.production.environment]
   HUGO_VERSION = "0.124.0"
+
+# Caching behind Cloudflare.
+#
+# Cloudflare-CDN-Cache-Control is read by Cloudflare only: its edge keeps
+# every page and file for 5 minutes, while browsers keep revalidating with
+# Netlify as before (Netlify's own cache-control: max-age=0, must-revalidate).
+# Cloudflare caches HTML only because a Cache Rule makes the site "eligible
+# for cache"; plugins/cloudflare-purge empties it on each deploy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cloudflare-CDN-Cache-Control = "max-age=300"
+
+# Fingerprinted CSS and JS: the name changes when the content does, so
+# browsers can keep them for a year.
+[[headers]]
+  for = "/app.min.*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/custom.min.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Purges Cloudflare's cache of the blog after a production deploy. Needs
+# CLOUDFLARE_ZONE_ID and CLOUDFLARE_API_TOKEN in Netlify's environment, and
+# does nothing without them.
+[[plugins]]
+  package = "/plugins/cloudflare-purge"
