@@ -146,7 +146,7 @@ When `Products` reacts to `Link`'s <code class="msg-event">LinkDeleted</code> ev
   <img src="/images/2026/boundaries/products-links-messages.png" alt="Products and Links components: Products sends RecordProductType and RecordProductTypeFailure commands to Links, and reacts to Links events" />
 </figure>
 
-Another way of looking at this is, only `Links` is indispensable. Anything that can react to its events, and send commands back to it, can be swapped in. For example, the entire `Products` component (which detects when a URL points to an ecommerce product) could be implemented as a bunch of forms populated by a human, or delegated third-party service. The uni-directional message ownership means that the core domain knows nothing about how products are classified.
+Another way of looking at this is, only `Links` is indispensable. Anything that can react to its events, and send commands back to it, can be swapped in. For example, the entire `Products` component (which detects when a URL points to an ecommerce product) could be implemented as a bunch of forms populated by a human, or delegated to a third-party service. The uni-directional message ownership means that the core domain knows nothing about how products are classified.
 
 ### Pure of heart
 
