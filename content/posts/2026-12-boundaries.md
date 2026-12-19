@@ -81,7 +81,7 @@ command Screenshots::Fetch => Screenshots::Fetching | nil do |ctx, cmd|
 end
 ```
 
-This pattern takes many forms in the library (depending on what you want to do with the messages). The above is a _decider_ which handles a command and emits one or more events. 
+This pattern takes many forms in the library (depending on what you want to do with the messages). The example above is a _decider_ which handles a command and emits one or more events. 
 
 There's also _reactions_, that react to an emitted event and run some side effect.
 
