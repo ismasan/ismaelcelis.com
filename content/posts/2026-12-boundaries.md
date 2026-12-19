@@ -65,6 +65,7 @@ So I started by just winging it, and I quickly made a massive mess of things!
   <img src="/images/2026/boundaries/initial-design.webp" alt="initial design" />
   <figcaption>The first attempt: components sending commands and events to each other in all directions. Everything talks to everything else.</figcaption>
 </figure>
+
 This is the kind of sloppy design where _everything talks to everything else_. My dashboard reads messaging declarations straight from the code, and it shows how messages ([commands, events, reactions](/posts/decide-evolve-react-pattern-in-ruby/)) flow in all directions. 
 
 ### Declarative flows
