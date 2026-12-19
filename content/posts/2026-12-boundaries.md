@@ -35,7 +35,7 @@ Once saved, the URL goes into an (asynchronous) pipeline where:
   <li>A screenshot of the page is taken.</li>
   <li>An LLM call summarises the page's content.</li>
   <li>Another LLM describes the page's screenshot.</li>
-  <li>Another LLM uses the page's and image's summaries to categorise the link (categories and topics).</li>
+  <li>Another LLM uses the page and image summaries to categorise the link.</li>
   <li>The summary is turned into embeddings, and stored.</li>
   <li>A periodic task flags and prunes dead links.</li>
 </ol>
