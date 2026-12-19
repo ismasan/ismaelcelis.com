@@ -166,4 +166,11 @@ Then, there's a bunch of "service reactors" reacting to the machine's state chan
   <figcaption>The current design: service reactors react to the Links machine's events, do the IO, and send commands back with the results.</figcaption>
 </figure>
 
+Each component can still be a little world on its own, with its own internal services and communication. These are effectively self-contained [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), and here I'm generally allowing tighter coupling. But if they were to grow more complex, the same principles would apply.
+
+<figure class="post-figure">
+  <img src="/images/2026/boundaries/screenshots-service.png" alt="Inside the Screenshots component: the Screenshots::Screenshot machine, Screenshotter and Reader deciders, and Queue and VisionQueue reactors" />
+  <figcaption>Inside the Screenshots component: a <code>Screenshot</code> state machine coordinates its own deciders and queue reactors to take and describe screenshots, all hidden from the rest of the system.</figcaption>
+</figure>
+
 There's still coupling to be squashed here. I'm still looking at those arrows. But I'm finding the process quite educational. I like how the messaging dependencies naturally drag the main `Links` domain into the center of the design.
