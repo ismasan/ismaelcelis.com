@@ -143,9 +143,9 @@ When `Products` reacts to `Link`'s <code class="msg-event">LinkDeleted</code> ev
 
 Another way of looking at this is, only `Links` is indispensable. Anything that can react to its events, and send commands back to it, can be swapped in. For example, the entire `Products` component (which detects when a URL points to an ecommerce product) could be implemented as a bunch of forms populated by a human, or delegated third-party service. The uni-directional message ownership means that the core domain knows nothing about how products are classified.
 
-### Pure logical core
+### Pure of heart
 
-The design I arrived at, and one I've now used in a few other apps, is to model the "central" domain (in this case a link's lifecycle) as a "pure" state machine, in the sense that it only guides what commands can transition to what states. It can be exercised fully in memory, with no side effects.
+The design I arrived at, and one I've now used in a few other apps, is to model the "core" domain (in this case a link's lifecycle) as a "pure" state machine, in the sense that it only guides what commands can transition to what states. It can be exercised fully in memory, with no side effects.
 
 <figure class="post-figure">
   <img src="/images/2026/boundaries/link-statechart.svg" alt="main Link machine" />
