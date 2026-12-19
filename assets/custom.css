@@ -306,3 +306,121 @@ dialog.lightbox img {
     0 0 0 1px rgba(255, 255, 255, 0.18),
     0 12px 48px rgba(0, 0, 0, 0.6);
 }
+dialog.lightbox img.vector {
+  /* SVGs have no useful pixel size: fill 95% of the viewport on whichever axis runs out first */
+  width: min(95vw, calc(95vh * var(--ar, 1.5)));
+  background: #fff;
+}
+
+/* Colour-coded message names in prose
+ * Matches the diagrams: events orange, commands blue.
+ * ---------------------------------*/
+.post-content code.msg-event {
+  color: #a24e00;
+  background: rgba(255, 152, 0, 0.16);
+}
+.post-content code.msg-command {
+  color: #1559b0;
+  background: rgba(33, 150, 243, 0.13);
+}
+.dark .post-content code.msg-event {
+  color: #ffb74d;
+  background: rgba(255, 152, 0, 0.18);
+}
+.dark .post-content code.msg-command {
+  color: #7cc0fa;
+  background: rgba(33, 150, 243, 0.2);
+}
+
+/* Directional arrows inside inline code, eg. `a → b`, `a ↔ b`
+ * ---------------------------------*/
+.post-content code .arrow {
+  /* Monospace fonts draw → ↔ tiny; the UI font has proper arrow glyphs */
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.15em;
+  line-height: 1;
+  font-weight: 600;
+  opacity: 0.55;
+}
+
+/* Crossfading image sequence
+ * Frames are stacked in one grid cell (so the box takes the size of the
+ * largest frame). The first frame stays visible underneath; frames 2 and 3
+ * fade in on top of it in turn, and frame 3 fades out to loop back to 1.
+ * Frames must share the same canvas size and alignment.
+ * ---------------------------------*/
+.crossfade {
+  display: grid;
+}
+.crossfade img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+.crossfade img:nth-child(2) {
+  opacity: 0;
+  animation: crossfade-2 10.5s infinite;
+}
+.crossfade img:nth-child(3) {
+  opacity: 0;
+  animation: crossfade-3 10.5s infinite;
+}
+/* 10.5s loop: each frame holds ~3s, with 0.7s fades */
+@keyframes crossfade-2 {
+  0%, 26.67%   { opacity: 0; }
+  33.33%, 66.67% { opacity: 1; }
+  66.68%, 100% { opacity: 0; }
+}
+@keyframes crossfade-3 {
+  0%, 60%      { opacity: 0; }
+  66.67%, 93.33% { opacity: 1; }
+  100%         { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crossfade img:nth-child(2) { animation: none; }
+  .crossfade img:nth-child(3) { animation: none; opacity: 1; }
+}
+
+/* Numbered steps, drawn as a pipeline:
+ * numbered circles joined by a vertical line.
+ * <ol class="steps"><li>…</li></ol>
+ * Pseudo-elements keep the item's font size, so 1lh is one line of text.
+ * ---------------------------------*/
+.post-content ol.steps {
+  --dot: 1.6em;
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+}
+.post-content ol.steps li {
+  counter-increment: step;
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.2rem calc(var(--dot) + 1.2rem);
+}
+.post-content ol.steps li::before {
+  /* one line tall, so the number is centred on the first line of text */
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--dot);
+  height: 1lh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--light));
+  background: radial-gradient(circle closest-side, rgb(var(--dark)) 97%, transparent 100%) center / var(--dot) var(--dot) no-repeat;
+}
+.post-content ol.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot) / 2 - 1px);
+  top: calc(1lh / 2 + var(--dot) / 2 + 0.3rem);
+  bottom: calc(1lh / -2 + var(--dot) / 2 + 0.3rem);
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(var(--dark), 0.18);
+}

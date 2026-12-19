@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#aaa"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #333; stroke-width: 1.5; }
+      .outer { fill: #fafafa; stroke: #333; stroke-width: 2; }
+      .title { font-size: 18px; font-weight: 700; fill: #222; }
+      .sub { font-size: 15px; font-weight: 600; fill: #333; }
+      .region { font-size: 12px; font-weight: 600; fill: #777; letter-spacing: .04em; text-transform: uppercase; }
+      .divider { stroke: #bbb; stroke-dasharray: 5 4; }
+      .pill { fill: #f2f2f2; stroke: #ccc; }
+      .ok { fill: #eef7ee; stroke: #4CAF50; }
+      .bad { fill: #f9eeed; stroke: #C46B66; }
+      .pt { font-size: 11px; fill: #555; text-anchor: middle; }
+      .okt { fill: #2e7d32; }
+      .badt { fill: #a2443f; }
+      .marrow { stroke: #aaa; stroke-width: 1; fill: none; marker-end: url(#muted); }
+      .arrow { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#main); }
+      .label { font-size: 12px; fill: #2563eb; font-weight: 600; text-anchor: middle; }
+      .note { font-size: 11px; fill: #2563eb; opacity: .75; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="480" fill="#fff"/>
+
+  <!-- Entry -->
+  <circle cx="40" cy="235" r="7" fill="#222"/>
+  <path class="arrow" d="M48,235 L168,235"/>
+  <text class="label" x="105" y="190">SaveLink</text>
+  <text class="label" x="105" y="205">CaptureLink</text>
+  <text class="label" x="105" y="220">ImportLink</text>
+
+  <!-- saved -->
+  <rect class="outer" x="170" y="30" width="760" height="420" rx="18"/>
+  <text class="title" x="190" y="58">saved</text>
+
+  <circle cx="202" cy="170" r="5" fill="#222"/>
+  <path class="arrow" d="M207,170 L228,170"/>
+
+  <!-- fetching -->
+  <rect class="box" x="230" y="80" width="280" height="320" rx="12"/>
+  <text class="sub" x="246" y="104">fetching</text>
+  <line class="divider" x1="230" y1="255" x2="510" y2="255"/>
+
+  <text class="region" x="246" y="134">page</text>
+  <rect class="pill" x="246" y="152" width="62" height="24" rx="12"/><text class="pt" x="277" y="168">wanted</text>
+  <rect class="pill ok" x="336" y="152" width="54" height="24" rx="12"/><text class="pt okt" x="363" y="168">read</text>
+  <rect class="pill bad" x="336" y="186" width="54" height="24" rx="12"/><text class="pt badt" x="363" y="202">failed</text>
+  <path class="marrow" d="M308,164 L334,164"/>
+  <path class="marrow" d="M308,168 C322,180 322,198 334,198"/>
+
+  <text class="region" x="246" y="283">picture</text>
+  <rect class="pill" x="246" y="297" width="62" height="24" rx="12"/><text class="pt" x="277" y="313">wanted</text>
+  <rect class="pill" x="330" y="297" width="56" height="24" rx="12"/><text class="pt" x="358" y="313">taken</text>
+  <rect class="pill ok" x="408" y="297" width="80" height="24" rx="12"/><text class="pt okt" x="448" y="313">described</text>
+  <rect class="pill bad" x="330" y="331" width="56" height="24" rx="12"/><text class="pt badt" x="358" y="347">failed</text>
+  <rect class="pill" x="400" y="331" width="96" height="24" rx="12"/><text class="pt" x="448" y="347">not_described</text>
+  <path class="marrow" d="M308,309 L328,309"/>
+  <path class="marrow" d="M386,309 L406,309"/>
+  <path class="marrow" d="M308,313 C318,325 318,343 328,343"/>
+  <path class="marrow" d="M386,313 C392,325 392,343 398,343"/>
+
+  <!-- analysis -->
+  <rect class="box" x="620" y="80" width="280" height="320" rx="12"/>
+  <text class="sub" x="636" y="104">analysis</text>
+  <line class="divider" x1="620" y1="255" x2="900" y2="255"/>
+
+  <text class="region" x="636" y="134">categorisation</text>
+  <rect class="pill" x="636" y="152" width="62" height="24" rx="12"/><text class="pt" x="667" y="168">wanted</text>
+  <rect class="pill ok" x="726" y="152" width="82" height="24" rx="12"/><text class="pt okt" x="767" y="168">categorised</text>
+  <rect class="pill bad" x="726" y="186" width="82" height="24" rx="12"/><text class="pt badt" x="767" y="202">failed</text>
+  <rect class="pill" x="636" y="186" width="62" height="24" rx="12"/><text class="pt" x="667" y="202">unread</text>
+  <path class="marrow" d="M698,164 L724,164"/>
+  <path class="marrow" d="M698,168 C712,180 712,198 724,198" transform="translate(0,0)"/>
+
+  <text class="region" x="636" y="283">product</text>
+  <rect class="pill" x="636" y="297" width="62" height="24" rx="12"/><text class="pt" x="667" y="313">wanted</text>
+  <rect class="pill ok" x="726" y="297" width="62" height="24" rx="12"/><text class="pt okt" x="757" y="313">typed</text>
+  <rect class="pill bad" x="726" y="331" width="62" height="24" rx="12"/><text class="pt badt" x="757" y="347">failed</text>
+  <rect class="pill" x="636" y="331" width="62" height="24" rx="12"/><text class="pt" x="667" y="347">none</text>
+  <path class="marrow" d="M698,309 L724,309"/>
+  <path class="marrow" d="M698,313 C712,325 712,343 724,343"/>
+
+  <!-- fetching <-> analysis -->
+  <path class="arrow" d="M512,170 L618,170"/>
+  <text class="label" x="565" y="160">done</text>
+  <text class="note" x="565" y="190">after 24h</text>
+  <text class="note" x="565" y="204">StopFetching</text>
+
+  <path class="arrow" d="M618,330 L512,330"/>
+  <text class="label" x="565" y="320">RefetchLink</text>
+
+  <!-- analysis self-loop -->
+  <path class="arrow" d="M730,80 C730,44 810,44 810,78"/>
+  <text class="label" x="720" y="58" style="text-anchor:end">ReanalyseLink</text>
+
+  <!-- deleted -->
+  <rect class="box" x="1040" y="205" width="130" height="60" rx="12"/>
+  <text class="sub" x="1105" y="240" text-anchor="middle">deleted</text>
+
+  <path class="arrow" d="M932,220 L1038,220"/>
+  <text class="label" x="985" y="194">DeleteLink</text>
+  <text class="label" x="985" y="209">PurgeDeadLink</text>
+
+  <path class="arrow" d="M1038,252 L932,252"/>
+  <text class="label" x="985" y="272">SaveLink</text>
+  <text class="label" x="985" y="287">CaptureLink</text>
+
+  <text x="600" y="472" font-size="11" fill="#999" text-anchor="middle">Leaf transitions simplified · regions separated by dashed lines run in parallel</text>
+</svg>

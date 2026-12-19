@@ -29,9 +29,15 @@
     return document.querySelectorAll(".post-content img")
   }
 
+  function isVector (img) {
+    return /\.svg([?#]|$)/i.test(img.currentSrc || img.src)
+  }
+
   function isZoomable (img) {
-    if (!img.complete || !img.naturalWidth) return false
     if (img.closest("a")) return false // linked images keep their link
+    // SVGs scale without loss, so they're always worth enlarging
+    if (isVector(img)) return true
+    if (!img.complete || !img.naturalWidth) return false
     return img.naturalWidth > img.clientWidth * MIN_EXTRA ||
       img.naturalHeight > img.clientHeight * MIN_EXTRA
   }
@@ -59,6 +65,12 @@
     if (!dialog) buildDialog()
     dialogImg.src = img.currentSrc || img.src
     dialogImg.alt = img.alt
+    // Vectors are scaled up to fit the viewport, keeping their aspect ratio
+    var vector = isVector(img)
+    dialogImg.classList.toggle("vector", vector)
+    if (vector && img.clientWidth && img.clientHeight) {
+      dialogImg.style.setProperty("--ar", img.clientWidth / img.clientHeight)
+    }
     document.documentElement.classList.add("lightbox-open")
     dialog.showModal()
   }
@@ -67,6 +79,15 @@
     var img = evt.target.closest && evt.target.closest(".post-content img")
     if (!img || !isZoomable(img)) return
     evt.preventDefault()
+    // In a crossfade sequence, the click lands on the top frame even while it's
+    // transparent: open whichever frame is actually showing.
+    var seq = img.closest(".crossfade")
+    if (seq) {
+      var frames = Array.prototype.slice.call(seq.querySelectorAll("img"))
+      img = frames.reverse().find(function (f) {
+        return parseFloat(getComputedStyle(f).opacity) > 0.5
+      }) || img
+    }
     open(img)
   })
 
