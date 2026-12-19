@@ -122,7 +122,7 @@ All of these APIs expose the same basic Reactor API, which tells the runtime abo
 
 ### Who owns the conversation?
 
-So anyway, declarative APIs are one thing, but they don't prevent me from making a mess, as above. What they do help with is in visualising the mess early on, so that I get a chance to course-correct. The first issue that stands out is about _ownership_. If all components are sending commands to most other components (and back), who owns the communication? A saved link sends a command to the screenshots component, to start capturing the image, which then sends a command back to the link to record the resulting image data. Commands are, by definition, owned by the _receiver_. 
+So anyway, declarative APIs are one thing, but they don't stop me from making a mess, as above. What they do help with is in visualising the mess early on, so that I get a chance to course-correct. The first issue that stands out is about _ownership_. If all components are sending commands to most other components (and back), who owns the communication? A saved link sends a command to the screenshots component, to start capturing the image, which then sends a command back to the link to record the resulting image data. Commands are, by definition, owned by the _receiver_. 
 
 So the <code class="flow">link <span class="arrow">↔</span> screenshot</code> communication is owned by both ends. That's tight coupling!
 
