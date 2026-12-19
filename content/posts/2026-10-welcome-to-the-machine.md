@@ -29,7 +29,7 @@ Structural models (your typical CRUD app modelled around database schemas and ob
 
 Except that this is almost never how systems are built, in practice. Your client asks for a new feature -say: customers need to be able to select add-ons for their coffee- and we very specifically introduce the entities and relationships needed for the object model to support that one new behaviour. Then we model the customer workflow on top of the new objects by a mishmash of application-level artefacts (controllers, routes, jobs, views, etc) glued together by circumstance. 
 
-But guess what: your client has a very clear idea of how people should buy coffee in their shop. They couldn’t care less about your database schema.
+But: your client has a very clear idea of how people should buy coffee in their shop. They couldn’t care less about your database schema.
 
 The problem: the gap between a perfectly reasonable object model, and the specific workflows we’re expected to build on top of them is left wide open to inference (of the biological or machine kind). Structural modelling makes things look simple only because it has little to say about what’s actually important in a domain.
 
