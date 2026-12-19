@@ -73,7 +73,8 @@ This is the kind of sloppy design where _everything talks to everything else_. M
 Before going on, this is how the stack works: my library [Sourced](https://ismasan.github.io/sourced/) lets you define "reactors" (components that consume and produce messages) with a declarative <code class="flow">input <span class="arrow">=&gt;</span> output</code> syntax.
 
 ```ruby
-command Screenshots::Fetch => Screenshots::Fetching do |ctx, cmd|
+# A command that may produce an event
+command Screenshots::Fetch => Screenshots::Fetching | nil do |ctx, cmd|
   unless ctx[:fetching]
     event(Screenshots::Fetching, payload: cmd.payload)
   end
