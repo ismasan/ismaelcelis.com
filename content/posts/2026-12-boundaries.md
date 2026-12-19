@@ -9,7 +9,7 @@ images: ["/images/2026/boundaries/current-design-social.png"]
 featuredImage: "/images/2026/boundaries/current-design.webp"
 ---
 
-I've been exploring how [Event Sourcing](/tags/eventsourcing/) can help design systems where boundaries are easier to redraw, and coupling easier to define and understand. In software design, boundaries are one of the hardest things to get right, and costlier to fix if you get wrong.
+I've been exploring how [Event Sourcing](/tags/eventsourcing/) can help design systems where boundaries are easier to redraw, and coupling easier to define and understand. In software design, boundaries are one of the hardest things to get right, and costlier to fix when you get wrong.
 
 Event Sourcing essentially gives you [a flat messaging protocol](/posts/2025-04-give-it-time/) for components to talk to each other ("that's event-driven architecture, not Event Sourcing!" I hear the purists scream). Not because that's its purpose (Event Sourcing is essentially just an approach to state management), but because the data paradigm also happens to have the messaging model built-in: the ordered log.
 
