@@ -37,7 +37,7 @@ Once saved, the URL goes into an (asynchronous) pipeline where:
   <li>Another LLM describes the page's screenshot.</li>
   <li>Another LLM uses the page's and image's summaries to categorise the link (categories and topics).</li>
   <li>The summary is turned into embeddings, and stored.</li>
-  <li>A periodic dead link pruning task.</li>
+  <li>A periodic task flags and prunes dead links.</li>
 </ol>
 
 This provides the automatic categorisation that I was missing in other bookmark managers. The app then can use this to support full-text-search, plus use the embeddings for richer, semantic search. 
