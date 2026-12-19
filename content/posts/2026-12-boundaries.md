@@ -166,6 +166,8 @@ Then, there's a bunch of "service reactors" reacting to the machine's state chan
   <figcaption>The current design: service reactors react to the Links machine's events, do the IO, and send commands back with the results.</figcaption>
 </figure>
 
+### Fractal architecture
+
 Each component can still be a little world on its own, with its own internal services and communication. These are effectively self-contained [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), and here I'm generally allowing tighter coupling. But if they were to grow more complex, the same principles would apply.
 
 <figure class="post-figure">
