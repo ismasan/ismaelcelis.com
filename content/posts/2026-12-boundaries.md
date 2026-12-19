@@ -138,7 +138,7 @@ So I start isolating different concerns into their own groups, and thinking a bi
 
 At the same time I'm adding features. So I really want to come up with heuristics that let me reason about this more generally.
 
-The arrows tell me about direction and ownership. Events, in orange, are owned by the producer (the producer defines which events it produces). Commands, in blue, are owned by the consumer (the consumer defines which commands it accepts). 
+The arrows tell me about direction and ownership. Events, in <code class="msg-event">orange</code>, are owned by the producer (the producer defines which events it produces). Commands, in <code class="msg-command">blue</code>, are owned by the consumer (the consumer defines which commands it accepts). 
 When `Products` reacts to `Link`'s <code class="msg-event">LinkDeleted</code> event, and `Products` sends a <code class="msg-command">RecordProductType</code> command back to `Links`, the ownership flows in a single direction: `Links` defines and owns both types of messages. This means that `Links` is the boss here. `Products` and the rest can be thought of as services that assist in driving links through their lifecycle.
 
 Another way of looking at this is, only `Links` is indispensable. Anything that can react to its events, and send commands back to it, can be swapped in. For example, the entire `Products` component (which detects when a URL points to an ecommerce product) could be modeled as a bunch of forms populated by a human, or delegated third-party service.
