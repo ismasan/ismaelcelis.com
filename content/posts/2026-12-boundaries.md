@@ -15,7 +15,7 @@ Event Sourcing essentially gives you [a flat messaging protocol](/posts/2025-04-
 
 So, I continue to build lots of small apps to try different ideas, find where the friction is, and feed those learnings back into [my libraries](/posts/2026-05-wip/).
 
-### A pipeline
+### The app
 
 The latest app is a personal bookmarks manager, creatively called "Links". It has a browser extension so that you can quickly bookmark a URL in a sort of fire-and-forget approach.
 
