@@ -118,7 +118,7 @@ state Saved do
 end
 ```
 
-All of these APIs expose the same basic Reactor API, which tells the runtime about what messages are handled, and what messages are produced as a result. The idea is that a codebase written this way can [describe the flow of information](/posts/2026-10-welcome-to-the-machine/) - A.K.A. the architecture - statically. This is how those diagrams are generated.
+All of these APIs expose the same basic Reactor interface, which tells the runtime about what messages are handled, and what messages are produced as a result. The idea is that a codebase written this way can [describe the flow of information](/posts/2026-10-welcome-to-the-machine/) - A.K.A. the architecture - statically. This is how those diagrams are generated.
 
 ### Who owns the conversation?
 
