@@ -140,10 +140,10 @@ So I start isolating different concerns into their own groups, and thinking a bi
 At the same time I'm adding new features. So I really want to come up with heuristics that let me reason about this more generally.
 
 The arrows tell me about direction and ownership. Events, in <code class="msg-event">orange</code>, are owned by the producer (the producer defines which events it emits). Commands, in <code class="msg-command">blue</code>, are owned by the consumer (the consumer defines which commands it accepts). 
-When `Products` reacts to `Link`'s <code class="msg-event">LinkDeleted</code> event, and `Products` sends a <code class="msg-command">RecordProductType</code> command back to `Links`, the ownership flows in a single direction: `Links` defines and owns both types of messages. This means that `Links` is the boss here. `Products` and the rest can be thought of as services that assist in driving links through their lifecycle.
+When `Products` reacts to `Link`'s <code class="msg-event">ProductType::Wanted</code> event, and `Products` sends a <code class="msg-command">RecordProductType</code> command back to `Links`, the ownership flows in a single direction: `Links` defines and owns both types of messages. This means that `Links` is the boss here. `Products` and the rest can be thought of as services that assist in driving links through their lifecycle.
 
 <figure class="post-figure">
-  <img src="/images/2026/boundaries/products-links-messages.png" alt="Products and Links components: Products sends RecordProductType and RecordProductTypeFailure commands to Links, and reacts to Links events" />
+  <img src="/images/2026/boundaries/products-links-messages.webp" alt="Products and Links components: Products sends RecordProductType and RecordProductTypeFailure commands to Links, and reacts to the Deleted, None and ProductType::Wanted events from Links" />
 </figure>
 
 Another way of looking at this is, only `Links` is indispensable. Anything that can react to its events, and send commands back to it, can be swapped in. For example, the entire `Products` component (which detects when a URL points to an ecommerce product) could be implemented as a bunch of forms populated by a human, or delegated to a third-party service. The uni-directional message ownership means that the core domain knows nothing about how products are classified.
