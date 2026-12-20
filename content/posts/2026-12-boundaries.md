@@ -150,7 +150,7 @@ Another way of looking at this is, only `Links` is indispensable. Anything that 
 
 ### Pure of heart
 
-The design I arrived at, and one I've now used in a few other apps, is to model the "core" domain (in this case a link's lifecycle) as a "pure" state machine, in the sense that it only guides what commands can transition to what states. It can be exercised fully in memory, with no side effects.
+The design I arrived at, and one I've now used in a few other apps, is to model the core domain (in this case a link's lifecycle) as a "pure" state machine, in the sense that it only guides what commands can transition to what states. It can be exercised fully in memory, with no side effects.
 
 <figure class="post-figure">
   <img src="/images/2026/boundaries/link-statechart.svg" alt="main Link machine" />
